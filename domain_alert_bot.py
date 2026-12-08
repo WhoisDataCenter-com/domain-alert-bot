@@ -7,6 +7,10 @@
 """
 import argparse, csv, datetime as dt, io, json, os, sys, urllib.parse, urllib.request, zipfile
 
+_opener = urllib.request.build_opener()
+_opener.addheaders = [("User-Agent", "wdc-domain-alert-bot/0.1")]
+urllib.request.install_opener(_opener)
+
 NRD = "https://api.whoisdatacenter.com/v4/download/nrd"
 
 
